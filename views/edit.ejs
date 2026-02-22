@@ -1,0 +1,16 @@
+<h2>Edit Student</h2>
+
+<form action="/update/<%= student._id %>" method="POST">
+
+<input name="sno" value="<%= student.sno %>">
+<input name="name" value="<%= student.name %>">
+<input name="fathername" value="<%= student.fathername %>">
+<input name="class" value="<%= student.class %>">
+<input name="age" value="<%= student.age %>">
+<input name="email" value="<%= student.email %>">
+<input name="coures" value="<%= student.coures %>">
+<input name="firstmonthfee" value="<%= student.firstmonthfee %>">
+
+<button type="submit">Update</button>
+
+</form>

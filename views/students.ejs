@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Dashboard</title>
+<style>
+body{
+font-family:Segoe UI, Tahoma, sans-serif;
+background:#eef2f7;
+padding:30px;
+margin:0;
+}
+
+.container{
+display:flex;
+gap:25px;
+align-items:flex-start;
+}
+
+.form-box,.table-box{
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 6px 18px rgba(0,0,0,0.08);
+}
+
+.form-box{
+width:32%;
+}
+
+.table-box{
+width:68%;
+overflow-x:auto;
+}
+
+h2{
+margin-top:0;
+margin-bottom:15px;
+color:#333;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-bottom:12px;
+border:1px solid #dcdcdc;
+border-radius:6px;
+font-size:14px;
+transition:0.2s;
+}
+
+input:focus{
+outline:none;
+border-color:#0d6efd;
+box-shadow:0 0 4px rgba(13,110,253,0.2);
+}
+
+button{
+padding:8px 12px;
+background:#0d6efd;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:13px;
+transition:0.2s;
+}
+
+button:hover{
+background:#0b5ed7;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+font-size:14px;
+}
+
+th,td{
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#0d6efd;
+color:white;
+}
+
+tr:nth-child(even){
+background:#f7f9fc;
+}
+
+td form{
+display:inline;
+}
+
+a button{
+background:#198754;
+margin-right:5px;
+}
+
+a button:hover{
+background:#157347;
+}
+
+form button{
+background:#dc3545;
+}
+
+form button:hover{
+background:#bb2d3b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LEFT FORM -->
+<div class="form-box">
+<h2>Register Student</h2>
+
+<form action="/" method="POST">
+
+<input type="number" name="sno" placeholder="S.No" required>
+<input type="text" name="name" placeholder="Name" required>
+<input type="text" name="fathername" placeholder="Father Name" required>
+<input type="text" name="class" placeholder="Class" required>
+<input type="number" name="age" placeholder="Age" required>
+<input type="email" name="email" placeholder="Email" required>
+<input type="text" name="coures" placeholder="Course" required>
+<input type="number" name="firstmonthfee" placeholder="First Month Fee" required>
+
+<button type="submit">Add Student</button>
+
+</form>
+</div>
+
+<!-- RIGHT TABLE -->
+<div class="table-box">
+
+<h2>Student Data</h2>
+
+<table>
+
+<tr>
+<th>S:No</th>
+<th>Name</th>
+<th>Father Name</th>
+<th>Class</th>
+<th>Age</th>
+<th>Email</th>
+<th>Course</th>
+<th>First Month Fee</th>
+<th>Actions</th>
+</tr>
+
+
+<% student.forEach(st => { %>
+<tr>
+<td><%= st.sno %></td>
+<td><%= st.name %></td>
+<td><%= st.fathername %></td>
+<td><%= st.class %></td>
+<td><%= st.age %></td>
+<td><%= st.email %></td>
+<td><%= st.coures %></td>
+<td><%= st.firstmonthfee %></td>
+
+<td>
+
+<a href="/edit/<%= st._id %>">
+<button type="button">Edit</button>
+</a>
+
+<form action="/delete/<%= st._id %>" method="POST" style="display:inline;">
+<button type="submit">Delete</button>
+</form>
+
+</td>
+
+</tr>
+<% }) %>
+
+
+</table>
+
+</div>
+
+</div>
+
+</body>
+</html>
